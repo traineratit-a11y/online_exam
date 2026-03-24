@@ -1,0 +1,91 @@
+{% extends 'basic/base.html' %}
+{% block title %}My Orders{% endblock %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <h2 class="mb-5 text-center fw-bold">My Orders</h2>
+
+    {% if orders %}
+        <div class="row g-4">
+            {% for order in orders %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm border-0 h-100 order-card position-relative overflow-hidden">
+                    
+                    <!-- Course/Department Image -->
+                    {% if order.course.department.department_type == 'design' %}
+                        <img src="{% static 'assets/images/course-01.jpg' %}" class="card-img-top rounded-top" alt="Design">
+                    {% elif order.course.department.department_type == 'development' %}
+                        <img src="{% static 'assets/images/course-02.jpg' %}" class="card-img-top rounded-top" alt="Development">
+                    {% elif order.course.department.department_type == 'frontend' %}
+                        <img src="{% static 'assets/images/course-03.jpg' %}" class="card-img-top rounded-top" alt="Front End">
+                    {% elif order.course.department.department_type == 'backend' %}
+                        <img src="{% static 'assets/images/course-04.jpg' %}" class="card-img-top rounded-top" alt="Back End">
+                    {% elif order.course.department.department_type == 'commerce' %}
+                        <img src="{% static 'assets/images/course-05.jpg' %}" class="card-img-top rounded-top" alt="Commerce">
+                    {% else %}
+                        <img src="{% static 'assets/images/course-06.jpg' %}" class="card-img-top rounded-top" alt="Other">
+                    {% endif %}
+
+                    <!-- Badges -->
+                    <span class="badge bg-primary position-absolute top-0 start-0 m-3 shadow">{{ order.course.department.name }}</span>
+                    <span class="badge bg-success position-absolute top-0 end-0 m-3 shadow">₹{{ order.total_price }}</span>
+
+                    <!-- Card Body -->
+                    <div class="card-body bg-light">
+                        <h5 class="card-title fw-bold">{{ order.course.course_name }}</h5>
+                        <p class="mb-2"><i class="bi bi-clock me-2"></i><strong>Duration:</strong> {{ order.course.duration }}</p>
+                        <p class="mb-2"><i class="bi bi-person-circle me-2"></i><strong>Customer:</strong> {{ order.full_name }}</p>
+                        <p class="mb-2"><i class="bi bi-envelope me-2"></i><strong>Email:</strong> {{ order.email }}</p>
+                        <p class="mb-2"><i class="bi bi-telephone me-2"></i><strong>Phone:</strong> {{ order.phone }}</p>
+                        <p class="mb-2"><i class="bi bi-credit-card me-2"></i><strong>Payment:</strong> {{ order.get_payment_method_display }}</p>
+                        <p class="mb-2 text-muted"><i class="bi bi-calendar-check me-2"></i><strong>Ordered At:</strong> {{ order.ordered_at|date:"d M Y H:i" }}</p>
+                        <p>{{order.course.id}}</p>
+                        
+
+                        {% if order.course.id in user_exams %}
+                            
+                            <a href="{% url 'exam_result' order.course.id %}" class="btn btn-success w-100 mt-2">
+                                View Result
+                            </a>
+                            
+                        {% else %}
+                            <a href="{% url 'take_exam' order.course.id %}" class="btn btn-primary w-100 mt-3">
+                                Attend Exam
+                            </a>
+                        {% endif %}
+                    </div>
+
+                    <!-- Hover effect -->
+                    <div class="position-absolute top-0 start-0 w-100 h-100 overlay bg-dark opacity-0 transition"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            You have no orders yet. <a href="{% url 'course' %}" class="alert-link">Book a course now!</a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Add this CSS inside your base template or <style> -->
+<style>
+.order-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.overlay {
+    transition: all 0.3s ease-in-out;
+}
+.order-card:hover .overlay {
+    opacity: 0.05;
+}
+.card-body p i {
+    color: #0d6efd;
+}
+</style>
+{% endblock %}

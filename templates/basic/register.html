@@ -1,0 +1,74 @@
+{% extends 'basic/base.html' %}
+{% load static %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="contact-us section" id="contact">
+    <div class="container">
+        <div class="row">
+
+            <!-- Left side heading -->
+            <div class="col-lg-6 align-self-center">
+                <div class="section-heading">
+                    <h6>Registration Now!</h6>
+                    <h2>Register anytime</h2>
+                    <p>Fill out the form to create your account. Email is optional.</p>
+                </div>
+            </div>
+
+            <!-- Right side form -->
+            <div class="col-lg-6">
+                <div class="contact-us-content">
+                    <form method="POST" id="contact-form">
+                        {% csrf_token %}
+                        {{ form.user_type }}  <!-- hidden field -->
+
+                        <div class="row">
+                            <div class="col-lg-12 mb-3">
+                                {{ form.username }}
+                                {% if form.username.errors %}
+                                    <div class="text-danger mt-1">{{ form.username.errors|striptags }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-lg-12 mb-3">
+                                {{ form.email }}
+                                <small class="text-muted">Email is optional</small>
+                                {% if form.email.errors %}
+                                    <div class="text-danger mt-1">{{ form.email.errors|striptags }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-lg-12 mb-3">
+                                {{ form.password1 }}
+                                {% if form.password1.errors %}
+                                    <div class="text-danger mt-1">{{ form.password1.errors|striptags }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-lg-12 mb-3">
+                                {{ form.password2 }}
+                                {% if form.password2.errors %}
+                                    <div class="text-danger mt-1">{{ form.password2.errors|striptags }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-lg-12">
+                                <button type="submit" class="orange-button w-100">Register Now</button>
+                            </div>
+                        </div>
+
+                        <!-- Success/Error messages -->
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} mt-3">{{ message }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

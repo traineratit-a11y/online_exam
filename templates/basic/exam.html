@@ -1,0 +1,26 @@
+{% extends 'basic/base.html' %}
+{% block title %}{{ course.course_name }} Exam{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <h2 class="text-center mb-4">Exam: {{ course.course_name }}</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        {% for question in questions %}
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5>{{ forloop.counter }}. {{ question.text }}</h5>
+                {% for option in question.options.all %}
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="{{ question.id }}" value="{{ option.id }}" required>
+                    <label class="form-check-label">{{ option.text }}</label>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-success w-100 mt-3">Submit Exam</button>
+    </form>
+</div>
+{% endblock %}

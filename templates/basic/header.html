@@ -1,0 +1,49 @@
+ 
+ <!-- ***** Header Area Start ***** -->
+ <header class="header-area header-sticky bg-danger">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav ">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="index.html" class="logo">
+                        <h1>Scholar</h1>
+                    </a>
+                    <!-- ***** Logo End ***** -->
+                    <!-- ***** Serach Start ***** -->
+                    <div class="search-input">
+                      <form id="search" action="#">
+                        <input type="text" placeholder="Type Something" id='searchText' name="searchKeyword" onkeypress="handle" />
+                        <i class="fa fa-search"></i>
+                      </form>
+                    </div>
+                    <!-- ***** Serach Start ***** -->
+                    <!-- ***** Menu Start ***** -->
+                   <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                      <li class="scroll-to-section"><a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+                      <li class="scroll-to-section"><a href="{% url 'course' %}" class="{% if request.path == '/course/' %}active{% endif %}">Courses</a></li>
+                      <li class="scroll-to-section"><a href="{% url 'team' %}" class="{% if request.path == '/team/' %}active{% endif %}">Team</a></li>
+                      <li class="scroll-to-section"><a href="{% url 'events' %}" class="{% if request.path == '/events/' %}active{% endif %}">Events</a></li>
+                      <li class="scroll-to-section"><a href="{% url 'departments' %}" class="{% if request.path == '/departments/' %}active{% endif %}">Departments</a></li>
+                      {% if request.user.is_authenticated %}
+                          <!-- Show Logout if user is logged in -->
+                          <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                          <li class="scroll-to-section"><a href="{% url 'logout' %}">Logout</a></li>
+                      {% else %}
+                          <!-- Show Register/Login if user is not logged in -->
+                          <li class="scroll-to-section"><a href="{% url 'register' %}" class="{% if request.path == '/register/' %}active{% endif %}">Register Now!</a></li>
+                          <li class="scroll-to-section"><a href="{% url 'login' %}" class="{% if request.path == '/login/' %}active{% endif %}">Login</a></li>
+                      {% endif %}
+                    </ul>
+                    <!-- ***** Menu End ***** -->  
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+  </header>
+  <!-- ***** Header Area End ***** -->

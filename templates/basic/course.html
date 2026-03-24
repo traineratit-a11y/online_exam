@@ -1,0 +1,150 @@
+{% extends 'basic/base.html' %}
+{% load static %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+
+<!-- Courses Section -->
+<section class="section courses-section" id="courses">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="row">
+            <div class="col-lg-12 text-center mb-5">
+                <div class="section-heading">
+                    <h6 class="text-uppercase text-muted">Latest Courses</h6>
+                    <h2 class="fw-bold">Explore Our Courses</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter -->
+        <!-- <ul class="event_filter text-center mb-4">
+            <li><a class="is_active" href="#!" data-filter="*">All</a></li>
+            <li><a href="#!" data-filter=".design">Web Design</a></li>
+            <li><a href="#!" data-filter=".development">Development</a></li>
+            <li><a href="#!" data-filter=".wordpress">WordPress</a></li>
+        </ul> -->
+        <!-- <ul class="event_filter text-center mb-4">
+          
+          <li>
+              <a href="{% url 'course' %}" class="{% if not active_dept %}is_active{% endif %}">All</a>
+          </li>
+      
+          
+          {% for dept in departments %}
+              <li>
+                  <a href="?department={{ dept.id }}" class="{% if active_dept == dept.id %}is_active{% endif %}">
+                      {{ dept.name }}
+                  </a>
+              </li>
+          {% endfor %}
+      </ul> -->
+
+      <div class="row event_box">
+        {% for course in courses %}
+        <div class="col-lg-4 col-md-6 mb-4 event_outer {{ course.department.department_type }}">
+          <div class="course-card">
+              <div class="thumb">
+                  {% if course.department.department_type == 'design' %}
+                      <img src="{% static 'assets/images/course-01.jpg' %}" alt="Design">
+                  {% elif course.department.department_type == 'development' %}
+                      <img src="{% static 'assets/images/course-02.jpg' %}" alt="Development">
+                  {% elif course.department.department_type == 'frontend' %}
+                      <img src="{% static 'assets/images/course-03.jpg' %}" alt="Front End">
+                  {% elif course.department.department_type == 'backend' %}
+                      <img src="{% static 'assets/images/course-04.jpg' %}" alt="Back End">
+                  {% elif course.department.department_type == 'commerce' %}
+                      <img src="{% static 'assets/images/course-05.jpg' %}" alt="Commerce">
+                  {% else %}
+                      <img src="{% static 'assets/images/course-06.jpg' %}" alt="Other">
+                  {% endif %}
+                  <span class="category">{{ course.department.name }}</span>
+                  <span class="price">${{ course.price }}</span>
+              </div>
+              <div class="course-content">
+                  <h5>{{ course.course_name }}</h5>
+                  <p><strong>Code:</strong> {{ course.course_code }}</p>
+                  <p><strong>Duration:</strong> {{ course.duration }}</p>
+                  <a href="{% url 'book_course' course.id %}" class="btn btn-primary mt-2">Book Now</a>
+              </div>
+          </div>
+      </div>
+        {% endfor %}
+      </div>
+    </div>
+</section>
+
+
+
+<!-- Custom CSS -->
+<style>
+/* Grey Background */
+.courses-section {
+    background-color: #f5f5f5;
+    padding: 60px 0;
+}
+
+/* Course Card */
+.course-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+}
+
+/* Image */
+.course-card .thumb {
+    position: relative;
+}
+
+.course-card .thumb img {
+    width: 100%;
+}
+
+/* Category */
+.course-card .category {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #ff7f50;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* Price */
+.course-card .price {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #000;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* Content */
+.course-content {
+    padding: 15px;
+}
+
+.course-content h5 {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* Hover effect */
+.course-card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+</style>
+
+{% endblock %}

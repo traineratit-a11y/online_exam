@@ -1,0 +1,75 @@
+{% extends 'basic/base.html' %}
+{% load static %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="section login-section py-5" style="background: #3f63ab;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5">
+                <!-- Card -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <!-- Heading -->
+                        <div class="text-center mb-4">
+                            <h6 class="text-uppercase text-muted">Welcome Back</h6>
+                            <h2 class="fw-bold">Login</h2>
+                            <p class="text-muted">Enter your username and password to access your account.</p>
+                        </div>
+
+                        <!-- Form -->
+                        <form method="POST" class="login-form">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="id_username" class="form-label">Username</label>
+                                {{ form.username }}
+                                {% if form.username.errors %}
+                                    <div class="text-danger mt-1">{{ form.username.errors|striptags }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_password" class="form-label">Password</label>
+                                {{ form.password }}
+                                {% if form.password.errors %}
+                                    <div class="text-danger mt-1">{{ form.password.errors|striptags }}</div>
+                                {% endif %}
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-2">Login</button>
+
+                            {% if messages %}
+                                {% for message in messages %}
+                                    <div class="alert alert-{{ message.tags }} mt-3">{{ message }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </form>
+
+                        <!-- Footer Links -->
+                        
+                    </div>
+                </div>
+                <!-- End Card -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.login-section .card {
+    border-radius: 10px;
+}
+.login-section .card-body h2 {
+    color: #333;
+}
+.login-section .btn-primary {
+    background-color: #ff7f50;
+    border: none;
+}
+.login-section .btn-primary:hover {
+    background-color: #ff6333;
+}
+</style>
+{% endblock %}
